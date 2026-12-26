@@ -1,0 +1,18 @@
+# <Project Name>
+
+> Brief one-sentence summary of this React or Next.js web application.
+
+## Docs
+- [README](README.md): Local setup, environment variables, and build/deploy steps.
+- [AGENTS](AGENTS.md): Component rules, security guardrails, and verification commands.
+- [CLAUDE](CLAUDE.md): Quick agent workflow and hard constraints.
+
+## Key Directories
+- `src/app/`: App Router layouts, pages, metadata, and route handlers.
+- `src/components/`: Reusable UI components (Server and Client).
+- `src/lib/`: Shared helpers, schemas, and server-only API clients.
+- `tests/`: Component and end-to-end tests.
+
+## Optional
+- [Design System](docs/design-system.md): Colour palette, spacing, and typography tokens.
+- [Deployment](docs/deployment.md): Hosting configuration and preview environments.

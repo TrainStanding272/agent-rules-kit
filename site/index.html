@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentRules Kit | Free AGENTS.md, CLAUDE.md &amp; llms.txt Generator</title>
+  <meta name="description" content="Generate clean AGENTS.md, CLAUDE.md, and llms.txt files for Python, Node/TypeScript, React/Next.js, Go, and Docker repos. Zero backend, zero tracking, runs locally in your browser.">
+  <link rel="canonical" href="https://trainstanding272.github.io/agent-rules-kit/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">AgentRules Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#generator">Generator</a>
+        <a href="#starter-pack">Starter Pack</a>
+        <a class="btn btn-sm btn-primary" href="https://gumroad.com/l/agents-md-claude-md-llms-txt-starter-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=agent_rules_kit_mvp" target="_blank" rel="noopener noreferrer">Get Multi-Stack Pack (£12.99)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">100% client-side &middot; Zero tracking &middot; No account needed</div>
+        <h1>Generate <span class="accent">AGENTS.md</span>, <span class="accent">CLAUDE.md</span> &amp; <span class="accent">llms.txt</span> in seconds</h1>
+        <p class="hero-sub">Pick your stacks and safety guardrails. Copy or download clean rule files tailored for AI coding agents directly from your browser.</p>
+      </div>
+    </section>
+
+    <section id="generator" class="container workspace" aria-label="Generator workspace">
+      <div class="panel controls-panel">
+        <div class="control-group">
+          <h2 class="panel-heading">1. Project details</h2>
+          <label class="field">
+            <span>Repository name</span>
+            <input id="repo-name" type="text" value="my-project" placeholder="my-project" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>One-line summary</span>
+            <input id="repo-summary" type="text" value="Production web service with automated tests and strict safety checks." placeholder="Short summary for llms.txt" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Custom test command (optional)</span>
+            <input id="custom-test-cmd" type="text" value="" placeholder="Overrides stack default, e.g. make test" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="control-group">
+          <h2 class="panel-heading">2. Tech stacks</h2>
+          <div class="chip-grid" role="group" aria-label="Select tech stacks">
+            <label class="chip-toggle">
+              <input type="checkbox" name="stack" value="python" checked>
+              <span>Python</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" name="stack" value="node-typescript">
+              <span>Node / TypeScript</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" name="stack" value="react-nextjs">
+              <span>React / Next.js</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" name="stack" value="go">
+              <span>Go</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" name="stack" value="docker-compose">
+              <span>Docker / Compose</span>
+            </label>
+          </div>
+          <p class="hint" id="stack-hint">Select one or more stacks to merge their conventions.</p>
+        </div>
+
+        <div class="control-group">
+          <h2 class="panel-heading">3. Safety guardrails</h2>
+          <label class="check-row">
+            <input id="guard-secrets" type="checkbox" checked>
+            <span><strong>No secrets in commits</strong> &mdash; block <code>.env</code>, API keys, and private keys</span>
+          </label>
+          <label class="check-row">
+            <input id="guard-tests" type="checkbox" checked>
+            <span><strong>Test before commit</strong> &mdash; require passing checks before finishing</span>
+          </label>
+          <label class="check-row">
+            <input id="guard-diff-cap" type="checkbox" checked>
+            <span><strong>Diff-size cap</strong> &mdash; keep pull requests small and reviewable</span>
+          </label>
+          <div class="inline-fields" id="diff-cap-fields">
+            <label class="field">
+              <span>Max lines</span>
+              <input id="max-lines" type="number" min="50" max="5000" value="400">
+            </label>
+            <label class="field">
+              <span>Max files</span>
+              <input id="max-files" type="number" min="1" max="200" value="15">
+            </label>
+          </div>
+          <label class="field">
+            <span>Allowed shell commands (comma-separated)</span>
+            <textarea id="allowed-cmds" rows="2">git status, git diff, git log, python3, pytest, ruff, node, npm, pnpm, go test, docker compose config</textarea>
+          </label>
+          <label class="field">
+            <span>Banned shell commands (comma-separated)</span>
+            <textarea id="banned-cmds" rows="2">rm -rf /, rm -rf ~, curl | sh, wget | bash, chmod -R 777, git push --force origin main</textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="preview-toolbar">
+          <div class="tabs" role="tablist" aria-label="Generated files">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-file="AGENTS.md">AGENTS.md</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-file="CLAUDE.md">CLAUDE.md</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-file="llms.txt">llms.txt</button>
+          </div>
+          <div class="action-buttons">
+            <button type="button" id="btn-copy" class="btn btn-sm btn-secondary">Copy</button>
+            <button type="button" id="btn-download" class="btn btn-sm btn-secondary">Download</button>
+            <button type="button" id="btn-download-all" class="btn btn-sm btn-primary">Download all 3</button>
+          </div>
+        </div>
+        <div class="status-bar">
+          <span id="active-filename">AGENTS.md</span>
+          <span id="preview-stats">0 lines</span>
+        </div>
+        <pre class="code-output"><code id="preview-code"></code></pre>
+      </div>
+    </section>
+
+    <section id="starter-pack" class="container cta-section">
+      <div class="cta-card">
+        <div class="cta-copy">
+          <div class="badge">Multi-Stack Starter Pack &middot; £12.99 one-off</div>
+          <h2>Want pre-built stack packs + automated CI guardrails?</h2>
+          <p>Skip manual setup across multiple repositories. The starter pack includes 5 full stack packs (15 files), a ready-to-run GitHub Actions guardrail workflow, a local pre-commit secret blocker, and a 1-command Bash installer.</p>
+          <ul class="cta-list">
+            <li>Python, Node/TypeScript, React/Next.js, Go, and Docker Compose packs</li>
+            <li><code>agent-guardrails.yml</code> workflow + <code>pre-commit-guard.sh</code> hook</li>
+            <li><code>./install.sh --stack python --target /your/repo --with-ci</code></li>
+            <li>Personal and commercial repo licence with zero recurring fees</li>
+          </ul>
+        </div>
+        <div class="cta-action">
+          <div class="price-tag">£12.99</div>
+          <p class="price-note">One-off download (ZIP)</p>
+          <a class="btn btn-primary btn-lg" href="https://gumroad.com/l/agents-md-claude-md-llms-txt-starter-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=agent_rules_kit_mvp" target="_blank" rel="noopener noreferrer">Get the Starter Pack</a>
+          <a class="small-link" href="https://github.com/TrainStanding272/agent-rules-kit/issues" target="_blank" rel="noopener noreferrer">Support on GitHub Issues</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AgentRules Kit &middot; Runs 100% in your browser with zero data collection.</span>
+      <span class="footer-links">
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+        <a href="robots.txt">robots.txt</a>
+        <a href="https://github.com/TrainStanding272/agent-rules-kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

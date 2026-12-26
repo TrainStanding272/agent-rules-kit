@@ -1,0 +1,19 @@
+{
+  "brand": "AgentRules Kit",
+  "slug": "agents-md-claude-md-llms-txt-starter-pack",
+  "name": "AGENTS.md, CLAUDE.md & llms.txt Multi-Stack Starter Pack",
+  "price_pence": 1299,
+  "currency": "gbp",
+  "category": "software-development",
+  "tags": [
+    "agents md",
+    "claude md",
+    "llms txt",
+    "ai coding",
+    "dev templates"
+  ],
+  "custom_summary": "Production-ready AGENTS.md, CLAUDE.md, and llms.txt templates for Python, Node, React, Go, and Docker repos. Includes CI safety guardrails, secrets rules, and a 1-command install script.",
+  "custom_receipt_text": "Thank you for buying AgentRules Kit. Unzip the pack and run ./install.sh --stack <your-stack> --target /path/to/your/repo. Add --with-ci to install the GitHub Actions guardrail workflow. For help or bug reports, open an issue at https://github.com/TrainStanding272/agent-rules-kit/issues.",
+  "support_url": "https://github.com/TrainStanding272/agent-rules-kit/issues",
+  "site_url": "https://trainstanding272.github.io/agent-rules-kit/"
+}

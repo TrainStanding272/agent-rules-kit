@@ -1,0 +1,17 @@
+# <Project Name>
+
+> Brief one-sentence summary of this containerised stack or service.
+
+## Docs
+- [README](README.md): Local startup, required env vars, ports, and backup notes.
+- [AGENTS](AGENTS.md): Container hardening rules, validation commands, and agent guardrails.
+- [CLAUDE](CLAUDE.md): Quick agent workflow and hard safety rules.
+
+## Key Files
+- `Dockerfile`: Multi-stage container image definition.
+- `compose.yml`: Local and production service definitions with healthchecks.
+- `.env.example`: Placeholder environment variable names (zero real secrets).
+
+## Optional
+- [Operations](docs/operations.md): Upgrades, rollbacks, logs, and recovery steps.
+- [Security](docs/security.md): Port bindings, read-only mounts, and secret handling.

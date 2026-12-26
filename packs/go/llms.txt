@@ -1,0 +1,17 @@
+# <Project Name>
+
+> Brief one-sentence summary of this Go service, CLI, or library.
+
+## Docs
+- [README](README.md): Build, configuration, CLI flags, and quick start.
+- [AGENTS](AGENTS.md): Go conventions, verification commands, and safety guardrails.
+- [CLAUDE](CLAUDE.md): Short agent workflow and hard rules.
+
+## Key Directories
+- `cmd/`: Application entry points and CLI wiring.
+- `internal/`: Private application packages and domain logic.
+- `pkg/`: Public reusable packages (if exported).
+
+## Optional
+- [API Docs](docs/api.md): Service endpoints and protobuf/OpenAPI specs.
+- [Changelog](CHANGELOG.md): Release history.

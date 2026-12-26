@@ -1,0 +1,17 @@
+# <Project Name>
+
+> Brief one-sentence summary of what this Python project does and who it serves.
+
+## Docs
+- [README](README.md): Setup, usage, and local development commands.
+- [AGENTS](AGENTS.md): Repository conventions, test commands, and safety guardrails for AI coding agents.
+- [CLAUDE](CLAUDE.md): Quick workflow rules and verification commands.
+
+## Key Modules
+- `src/`: Core application package and public API.
+- `tests/`: Unit and integration test suite run via `pytest -q`.
+- `.github/workflows/`: CI checks and automated guardrails.
+
+## Optional
+- [Changelog](CHANGELOG.md): Release notes and breaking changes.
+- [Contributing](CONTRIBUTING.md): Pull request standards and issue templates.

@@ -1,0 +1,65 @@
+name: Agent Safety Guardrails
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  MAX_CHANGED_FILES: 15
+  MAX_CHANGED_LINES: 400
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check Diff Size Cap
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          FILE_COUNT="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}" | wc -l | tr -d ' ')"
+          LINE_COUNT="$(git diff --numstat "${BASE_SHA}" "${HEAD_SHA}" | awk '{if ($1 != "-") add+=$1; if ($2 != "-") del+=$2} END {print add+del+0}')"
+          echo "Changed files: ${FILE_COUNT} (cap: ${MAX_CHANGED_FILES})"
+          echo "Changed lines: ${LINE_COUNT} (cap: ${MAX_CHANGED_LINES})"
+          if [ "${FILE_COUNT}" -gt "${MAX_CHANGED_FILES}" ]; then
+            echo "::warning::PR touches ${FILE_COUNT} files (recommended cap: ${MAX_CHANGED_FILES})."
+          fi
+          if [ "${LINE_COUNT}" -gt "${MAX_CHANGED_LINES}" ]; then
+            echo "::warning::PR changes ${LINE_COUNT} lines (recommended cap: ${MAX_CHANGED_LINES})."
+          fi
+
+      - name: Block Tracked Secrets and Env Files
+        run: |
+          set -euo pipefail
+          BAD_FILES="$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.(example|sample|template)$' || true)"
+          if [ -n "${BAD_FILES}" ]; then
+            echo "::error::Tracked .env file detected:"
+            echo "${BAD_FILES}"
+            exit 1
+          fi
+          if git grep -nE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)' -- . ':!.github/workflows/agent-guardrails.yml' ':!scripts/pre-commit-guard.sh'; then
+            echo "::error::Possible hardcoded secret detected in tracked files."
+            exit 1
+          fi
+          echo "Secrets check passed."
+
+      - name: Scan Scripts for Banned Destructive Commands
+        run: |
+          set -euo pipefail
+          if git grep -nE '(rm -rf /\s|rm -rf ~|curl .*\| *sh|wget .*\| *bash|chmod -R 777)' -- '*.sh' '*.yml' '*.yaml' ':!.github/workflows/agent-guardrails.yml' ':!scripts/pre-commit-guard.sh'; then
+            echo "::error::Banned destructive shell command detected."
+            exit 1
+          fi
+          echo "Shell command safety check passed."

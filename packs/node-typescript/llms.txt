@@ -1,0 +1,17 @@
+# <Project Name>
+
+> Brief one-sentence summary of this Node.js and TypeScript service or library.
+
+## Docs
+- [README](README.md): Installation, scripts, environment variables, and deployment.
+- [AGENTS](AGENTS.md): TypeScript standards, verification commands, and agent guardrails.
+- [CLAUDE](CLAUDE.md): Short workflow rules for coding agents.
+
+## Key Directories
+- `src/`: TypeScript source modules and entry points.
+- `tests/`: Automated unit and integration tests.
+- `dist/`: Compiled build output (generated, not edited manually).
+
+## Optional
+- [API Reference](docs/api.md): Endpoints, request schemas, and error codes.
+- [Changelog](CHANGELOG.md): Version history and upgrade notes.
