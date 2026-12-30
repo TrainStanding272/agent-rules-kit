@@ -32,6 +32,8 @@ class TestAgentRulesKitSmoke(unittest.TestCase):
             "site/sitemap.xml",
             "site/robots.txt",
             "site/llms.txt",
+            "site/6a3f9c2e1b8d47a09c5e2f1d8b4a6c9e.txt",
+            "scripts/indexnow_ping.py",
             "README.md",
             "PACK_README.md",
             "install.sh",
@@ -43,6 +45,20 @@ class TestAgentRulesKitSmoke(unittest.TestCase):
             p = REPO_ROOT / rel
             self.assertTrue(p.exists(), f"Missing required file: {rel}")
             self.assertGreater(p.stat().st_size, 0, f"Empty required file: {rel}")
+
+    def test_seo_and_discoverability_parity(self) -> None:
+        html_text = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        for token in (
+            'rel="canonical"',
+            'name="robots"',
+            'property="og:title"',
+            'name="twitter:card"',
+            '"@type": "SoftwareApplication"',
+            '"@type": "FAQPage"',
+        ):
+            self.assertIn(token, html_text, f"Missing SEO token in site/index.html: {token}")
+        robots_txt = (REPO_ROOT / "site" / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("sitemap.xml", robots_txt)
 
     def test_no_banned_internal_words_or_cross_brand_leaks(self) -> None:
         scan_targets: list[Path] = [
