@@ -8,7 +8,7 @@ Free, browser-based generator for `AGENTS.md`, `CLAUDE.md`, and `llms.txt` repos
 
 ## What Runs Here
 
-- `site/` - Static HTML/CSS/JS generator (zero backend, zero cookies, zero tracking).
+- `site/` - Static HTML/CSS/JS generator (zero backend, zero cookies, privacy-first cookieless counts only).
 - `packs/` - 5 ready-to-copy stack packs (`python`, `node-typescript`, `react-nextjs`, `go`, `docker-compose`).
 - `ci-guardrails/` - Reusable GitHub Actions guardrail workflow and local pre-commit hook.
 - `install.sh` - 1-command Bash installer for any repository.

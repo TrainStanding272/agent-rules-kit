@@ -1,6 +1,6 @@
 # AgentRules Kit
 
-> Free browser-based generator for AGENTS.md, CLAUDE.md, and llms.txt repository files with built-in AI coding agent safety guardrails. Runs 100% locally in your browser with zero tracking.
+> Free browser-based generator for AGENTS.md, CLAUDE.md, and llms.txt repository files with built-in AI coding agent safety guardrails. Runs 100% locally in your browser with privacy-first cookieless page counts only.
 
 ## Primary Tool
 - [Interactive Generator](https://trainstanding272.github.io/agent-rules-kit/): Toggle Python, Node/TypeScript, React/Next.js, Go, and Docker/Compose rules, configure secrets checks, test gates, PR diff caps, and allowed/banned shell commands, then copy or download all 3 files.
