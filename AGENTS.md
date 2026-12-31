@@ -8,7 +8,7 @@ Repo-level rules for AI coding agents working in `TrainStanding272/agent-rules-k
 
 ## 2. Zero-PII & Security Guardrails
 - Never commit API tokens, OAuth secrets, personal emails, private URLs, external Drive/Docs/Sheets links, or spreadsheet IDs.
-- Static site (`site/`) runs 100% client-side with zero backend, zero cookies, and zero tracking.
+- Static site (`site/`) runs 100% client-side with zero backend, zero cookies, and privacy-first cookieless page counts only.
 
 ## 3. Verified Truth Tables & Spreadsheet Checks
 - Keep all generated rules, templates, and pack versions aligned with verified JSON specs and statutory/official references where applicable (including HMRC 2026/27 JSON truth table conventions when demonstrating tax-safe agent templates).
