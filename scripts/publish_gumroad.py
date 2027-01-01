@@ -17,9 +17,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 API_BASE = "https://api.gumroad.com/v2"
 
 DESCRIPTION_HTML = (
-    "<p>Production-ready <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and "
-    "<code>llms.txt</code> templates for five developer stacks, plus automated CI "
-    "safety guardrails and a 1-command installer.</p>"
+    "<p><strong>Stop coding agents from drifting or blowing your prompt cache.</strong> "
+    "Generate lean (&lt;4 KB) <code>AGENTS.md</code>, <code>CLAUDE.md</code>, "
+    "<code>.cursorrules</code>, and <code>llms.txt</code> configs for Python, Node, "
+    "React, Go, and Docker in 30 seconds, plus automated CI safety guardrails and a "
+    "1-command installer.</p>"
     "<h3>What Is Included</h3>"
     "<ul>"
     "<li><strong>5 Complete Stack Packs (15 files):</strong> Python 3.12, Node.js/TypeScript, "
