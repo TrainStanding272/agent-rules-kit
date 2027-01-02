@@ -2,7 +2,6 @@
 
 - **Target:** PR to `https://github.com/tairov/awesome-agents.md`
 - **Site URL:** `https://trainstanding272.github.io/agent-rules-kit/`
-- **Gumroad SKU:** `https://ukfinancetemplates1.gumroad.com/l/agents-md-claude-md-llms-txt-starter-pack`
 - **Support:** `https://github.com/TrainStanding272/agent-rules-kit/issues`
 
 ## Locked Blurb
